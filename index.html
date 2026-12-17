@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A letter for Hazel ♡</title>
+<meta name="claude:search" content="A bridesmaid proposal invitation shown as a clickable envelope. Opening it reveals a warm Taglish letter, then the question asking Hazel to be a bridesmaid with Yes and No buttons, a playful bridesmaid contract in a popup, and a congratulations message. Powder blue, silver gray and rust orange look.">
+<link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#d6eaf4;--bg2:#e9edf0;--ink:#3b4650;--accent:#b7410e;--paper:#fbfcfd;--env:#b0d4e3;--env2:#c0c6cc;--shadow:rgba(70,90,110,.3);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#1e2a33;--bg2:#161d23;--ink:#e4ebf0;--accent:#e07a3f;--paper:#2a3641;--env:#5f8aa0;--env2:#7d868e;--shadow:rgba(0,0,0,.5)}}
+:root[data-theme="dark"]{--bg1:#1e2a33;--bg2:#161d23;--ink:#e4ebf0;--accent:#e07a3f;--paper:#2a3641;--env:#5f8aa0;--env2:#7d868e;--shadow:rgba(0,0,0,.5)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--ink);font-family:'Lora',Georgia,serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;overflow-x:hidden}
+.petal{position:fixed;top:-30px;font-size:22px;opacity:.7;animation:fall linear infinite;pointer-events:none;z-index:0}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+#stage{position:relative;z-index:1;text-align:center;width:100%;max-width:340px}
+.hint{font-family:'Parisienne',cursive;font-size:30px;margin-bottom:18px;color:var(--accent)}
+.envelope{position:relative;width:300px;max-width:100%;height:200px;margin:0 auto;cursor:pointer;background:var(--env);border-radius:6px;box-shadow:0 12px 28px var(--shadow);transition:transform .3s,opacity .6s;animation:bob 2.5s ease-in-out infinite}
+.envelope:hover{transform:scale(1.04)}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.flap{position:absolute;top:0;left:0;width:100%;height:110px;background:var(--env2);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s;z-index:3}
+.front{position:absolute;inset:0;background:var(--env);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);z-index:2;border-radius:6px}
+.seal{position:absolute;top:84px;left:50%;transform:translateX(-50%);font-size:34px;z-index:4;transition:opacity .3s}
+.envelope.open{animation:none;opacity:0;transform:scale(.9) translateY(30px)}
+.envelope.open .flap{transform:rotateX(180deg)}
+.envelope.open .seal{opacity:0}
+#letter{display:none;position:relative;z-index:1;width:100%;max-width:560px;background:var(--paper);border-radius:14px;padding:30px 24px;box-shadow:0 14px 34px var(--shadow);text-align:left;line-height:1.7;font-size:16px;border-top:6px solid var(--accent);animation:rise .9s ease}
+@keyframes rise{from{opacity:0;transform:translateY(40px) scale(.95)}}
+#letter p{margin:0 0 14px}
+.to,.from{font-family:'Parisienne',cursive;font-size:32px;color:var(--accent)}
+.q{text-align:center;font-family:'Parisienne',cursive;font-weight:400;font-size:34px;line-height:1;color:var(--accent);margin:22px 0 10px}
+.btns{display:flex;justify-content:center;align-items:center;gap:16px;min-height:120px;flex-wrap:wrap;margin:8px 0 16px}
+button{font-family:inherit;font-weight:600;border:0;border-radius:999px;cursor:pointer;transition:transform .25s,font-size .25s,padding .25s}
+#yes{background:var(--accent);color:#fff;padding:12px 30px;font-size:18px;box-shadow:0 6px 16px var(--shadow)}
+#no{background:transparent;color:var(--ink);border:2px solid var(--ink);padding:10px 24px;font-size:16px}
+.hl{color:var(--accent);font-style:italic;font-weight:600}.sig{text-align:right;line-height:1.1}
+.overlay{position:fixed;inset:0;background:rgba(25,35,45,.65);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+.overlay.show{display:flex}
+.card{background:var(--paper);color:var(--ink);max-width:460px;width:100%;max-height:85vh;overflow:auto;border-radius:16px;padding:26px 22px;text-align:left;animation:rise .6s}
+.card h2{font-family:'Parisienne',cursive;color:var(--accent);font-size:36px;margin:0 0 4px;text-align:center}
+.card .sub{text-align:center;margin:0 0 14px;font-family:'Parisienne',cursive;font-size:22px;opacity:.9}
+.card ol{padding-left:20px;margin:0 0 14px;line-height:1.6;font-size:15px}
+.card li{margin-bottom:8px}
+.card p{font-size:15px;line-height:1.6;margin:0 0 8px}.card .t{font-family:'Parisienne',cursive;font-weight:400;font-size:25px;margin-top:14px;color:var(--accent)}.card hr{border:0;border-top:1px dashed var(--accent);margin:16px 0}.opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border-radius:12px;border:2px solid var(--accent);background:transparent;color:var(--ink);padding:12px 14px;font-size:15px;margin-bottom:10px}.opt:hover{background:var(--accent);color:#fff}.box{font-size:20px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="hint">You’ve got a letter 💌</div>
+  <div class="envelope" id="env" role="button" tabindex="0" aria-label="Open the envelope">
+    <div class="flap"></div><div class="front"></div><div class="seal">🌸</div>
+  </div>
+  <p style="margin-top:22px;font-size:14px;opacity:.75">Tap the envelope to open</p>
+</div>
+
+<div id="letter">
+  <p class="to">To my Hazel! ♡</p>
+  <p>You know, by now, I think alam mo na na isa ka sa mga bridesmaids ko. HAHAHA! Parang wala na ngang need pang magtanong kasi, obviously, automatic ka nang kasama. No questions asked! 😂</p>
+  <p>Pero you know what? I still want to make this moment special because you deserve to be asked, too.</p>
+  <p>People often say na friends may not be related by blood, but they’re sisters by heart. Pero sa case nating dalawa, we’re actually related by blood AND we’re friends. So I guess that makes us more than just sisters, right? HAHAHA! ♡</p>
+  <p>I think ang cute lang isipin na our friendship goes way back, even before we became friends ourselves. Our moms were already best friends when they were young, and somehow, that friendship found its way to us, too. I guess our friendship is a generational thing? HAHAHA! 😂</p>
+  <p>And you know what’s funny? We have such different personalities. Pero somehow, we complement each other. Yung mga bagay na wala ako, meron ka, and yung mga bagay na wala ka, meron ako. We’re not exactly alike, but I think that’s what makes our friendship work. We balance each other out in our own little ways.</p>
+  <p>Now, let me tell you something. I met a guy. Guess who? As if hindi mo naman kilala! HAHAHA! 😂</p>
+  <p>Meeting him made me realize a lot of things, especially kung paano ko dapat tingnan at pahalagahan ang sarili ko. He made me realize na I’m special, that I deserve respect, and that I deserve to be treated with importance. He helped me appreciate and love myself more. He showed me what it feels like to be valued, respected, and cared for.</p>
+  <p>And I’m really thankful for that. I hope nakikita mo rin yung changes sa akin. I hope you see how much more I appreciate myself now and how I’ve learned to recognize my own worth.</p>
+  <p>And look at us now! Congratulations to him, or good luck to him? HAHAHA! 😂</p>
+  <p>But here’s something I realized because of him. He taught me how important it is to make a girl feel special, to show her that she’s valued, and to make her feel appreciated. And now that I’ve experienced how wonderful it feels to be treated that way, I want to do the same for the people I love, too. And of course, kasama ka doon!</p>
+  <p>That’s actually one of the reasons why I wanted to make this little effort for you. I want you to experience that feeling, too. I want you to know that you’re special, that you’re appreciated, and that you deserve to be celebrated. Hindi porket matagal na tayong magkaibigan or automatic ka nang kasama sa wedding, hindi na kita kailangang tanungin or bigyan ng something special. You deserve that moment, too, Hazel. ♡</p>
+  <p>And speaking of making you feel special, I also want you to know how much I appreciate you. Especially all the things you’ve been doing for me lately. Your inputs, your concern, your thoughts, and even yung mga bagay na kusa mong ginagawa without me having to ask. I notice those things, girl! I appreciate your initiative and all the little efforts you make out of genuine love and care for me. Maybe for you, they’re just simple things, but for me, they mean a lot.</p>
+  <p>And someday, I hope you meet someone who will see you the way you deserve to be seen. Someone who will recognize your worth, appreciate even the little things about you, respect you, and make you feel special. You deserve someone who will treat you with so much love and care. So please, never settle for anything less, okay?</p>
+  <p>I would be so happy to see you standing beside me on my wedding day. Just like your mom was there on my mom’s wedding day, I want you to be there on mine, too. Pero please, don’t ever think na kasama ka lang because our moms are friends or because we’re related by blood. You’re here because of the bond that YOU and I have built. You’re my friend, my sister, and someone I genuinely want beside me on one of the most special days of my life.</p>
+  <p>So kahit alam ko na ang sagot mo, and kahit alam kong most probably YES naman ang sasabihin mo, I still want to ask you properly.</p>
+  <div class="q">Hazel, will you be my bridesmaid? ♡</div>
+  <div class="btns">
+    <button id="yes">Yes 💖</button>
+    <button id="no">No</button>
+  </div>
+  <p>Alam ko na, girl! Pero gusto ko pa rin marinig yung YES mo! HAHAHA! 😂</p>
+  <p>I love you, and I’m really looking forward to having you beside me on our special day. Thank you for being part of my life, for everything you do, and most especially, for being YOU.</p>
+  <p class="sig from">Love,<br>Pau ♡</p>
+</div>
+
+<div class="overlay" id="terms">
+  <div class="card">
+    <div id="contract">
+    <h2>♡ The official bridesmaid contract ♡</h2>
+    <p class="sub">Special edition: Hazel ♡</p>
+    <p>Before you officially agree to become my bridesmaid, please take a moment to read the following terms &amp; conditions carefully. Make sure you understand everything before signing your life away. HAHAHA! 🤣 No backing out once you agree. Char! ♡</p>
+    <p class="t">1. Personality acceptance policy 😂</p>
+    <p>Please bear with me throughout this wedding preparation journey. I know I can be makulit sometimes, indecisive, and occasionally confused about what looks good and what doesn’t. HAHAHA! Please understand that I’m trying my best, so patience is highly appreciated. Good luck sa atin!</p>
+    <p class="t">2. Official aesthetic consultant 🎨</p>
+    <p>Since alam naman nating hindi ako always magaling tumingin kung ano ang aesthetically pleasing at kung ano ang hindi, I’m officially counting on you for this one! Please help me decide when it comes to colors, decorations, designs, flowers, and other wedding details.</p>
+    <p>If something looks good, tell me. If something doesn’t, PLEASE TELL ME. Don’t let me embarrass myself with my questionable design decisions. HAHAHA! 😂</p>
+    <p class="t">3. Honesty is a must 👀</p>
+    <p>Please tell me if there’s something I need to know. Be my unofficial eyes and ears throughout the preparations. If you notice something that needs improvement, something I overlooked, or something that could be better, let me know.</p>
+    <p>Not because I want to be overly particular, but because I want to make the most out of this preparation and know what I can still change or improve. Honest opinions are always welcome. No sugarcoating needed! Char! 😂</p>
+    <p class="t">4. Full support is required 🫶</p>
+    <p>Your support is highly appreciated, especially when it comes to wedding preparations, DIY projects, brainstorming, and other little tasks. Your ideas, creativity, and helping hands are always welcome!</p>
+    <p class="t">5. Personal bridesmaid expenses 💸</p>
+    <p>You will be responsible for your own makeup and gown. Unfortunately, being my best friend does not come with a sponsored glam team. HAHAHA! Please prepare accordingly. 😂</p>
+    <p class="t">6. Group chat responsibilities 💬</p>
+    <p>If there’s a bridesmaids’ GC, please DO NOT MUTE IT. Updates, questions, reminders, random thoughts, and occasional chikas may appear anytime. Please stay updated because I don’t want to keep repeating myself. HAHAHA!</p>
+    <p class="t">7. Availability and opinion privilege 📅</p>
+    <p>Please be available for important wedding preparations and activities whenever possible. Also, from now until April 6, I expect your honest opinions whenever I ask about wedding details. Please don’t always answer with “kahit ano” or “okay lang.” Girl, I need a real answer! 😂</p>
+    <p class="t">8. Lifetime best friendship agreement ❤️</p>
+    <p>Being part of this wedding doesn’t end on the wedding day. You’re still required to be my friend after I become Mrs. Venz. No disappearing, no friendship expiration, and definitely no changing our bond just because my civil status changes.</p>
+    <p>More random gala, chikas, food trips, and memories after the wedding, please. Deal? ♡</p>
+    <hr>
+    <p class="t">Agreement &amp; acceptance</p>
+    <p>By clicking YES, you confirm that you have read, understood, and accepted all the terms and conditions stated above.</p>
+    <p>Failure to comply may result in more questions, random messages, and the occasional “Hazel, can I ask for your opinion?” HAHAHA! 🤣</p>
+    <p>Signed with love,<br><em>Your soon-to-be married best friend,<br>Pau ♡</em></p>
+    <div id="opts"><button class="opt"><span class="box">☐</span> YES, I ACCEPT! ♡</button><button class="opt" id="optno"><span class="box">☐</span> NO</button></div>
+    </div>
+    <div id="done" style="display:none;text-align:center">
+      <h2>Congratulations! ♡</h2>
+      <p class="t">You’re officially my bridesmaid!</p>
+      <p>No backing out, Hazel! HAHAHA. I love you! Thank you for being part of this special chapter of our lives. ♡</p>
+      <button class="opt" id="close" style="justify-content:center">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var env=document.getElementById('env'),stage=document.getElementById('stage'),letter=document.getElementById('letter');
+  var yes=document.getElementById('yes'),no=document.getElementById('no'),terms=document.getElementById('terms');
+  for(var i=0;i<14;i++){var p=document.createElement('div');p.className='petal';p.textContent=i%2?'🌼':'🍂';p.style.left=Math.random()*100+'vw';p.style.animationDuration=(8+Math.random()*8)+'s';p.style.animationDelay=(-Math.random()*10)+'s';document.body.appendChild(p);}
+  function openEnv(){
+    env.classList.add('open');
+    setTimeout(function(){stage.style.display='none';letter.style.display='block';window.scrollTo(0,0);},800);
+  }
+  env.addEventListener('click',openEnv);
+  env.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnv();}});
+  var swapped=false;
+  no.addEventListener('click',function(){
+    if(!swapped){swapped=true;no.textContent='Yes 💖';no.style.background='var(--accent)';no.style.color='#fff';no.style.border='0';no.style.padding='12px 30px';no.style.fontSize='18px';no.style.boxShadow='0 6px 16px var(--shadow)';}
+    else{terms.classList.add('show');}
+  });
+  yes.addEventListener('click',function(){terms.classList.add('show');});
+  document.getElementById('opts').addEventListener('click',function(e){
+    var ob=e.target.closest('.opt');if(!ob)return;
+    if(ob.id==='optno'&&!ob.dataset.sw){ob.dataset.sw='1';ob.innerHTML='<span class="box">☐</span> YES, I ACCEPT! ♡';return;}
+    document.getElementById('contract').style.display='none';
+    document.getElementById('done').style.display='block';
+    terms.querySelector('.card').scrollTop=0;
+    yes.textContent='Yes! ♡';
+  });
+  document.getElementById('close').addEventListener('click',function(){terms.classList.remove('show');});
+})();
+</script>
+</body>
+</html>
