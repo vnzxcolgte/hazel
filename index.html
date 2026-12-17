@@ -35,7 +35,15 @@ body{background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--ink);f
 button{font-family:inherit;font-weight:600;border:0;border-radius:999px;cursor:pointer;transition:transform .25s,font-size .25s,padding .25s}
 #yes{background:var(--accent);color:#fff;padding:12px 30px;font-size:18px;box-shadow:0 6px 16px var(--shadow)}
 #no{background:transparent;color:var(--ink);border:2px solid var(--ink);padding:10px 24px;font-size:16px}
-.hl{color:var(--accent);font-style:italic;font-weight:600}.sig{text-align:right;line-height:1.1}
+.hl{color:var(--accent);font-style:italic;font-weight:600}.askc{position:relative;z-index:1;width:100%;max-width:460px;background:var(--paper);border:1px solid var(--env);outline:2px solid var(--accent);outline-offset:-12px;border-radius:6px;padding:48px 28px 44px;text-align:center;box-shadow:0 14px 34px var(--shadow)}
+.askc h1{font-family:'Parisienne',cursive;font-weight:400;font-size:44px;line-height:1.1;color:var(--ink);margin:0 0 6px}
+.askd{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 30px}.askd i{display:block;width:70px;height:2px;background:var(--accent)}.askd b{display:block;width:9px;height:9px;background:var(--accent);transform:rotate(45deg)}
+.askb{display:flex;justify-content:center;align-items:center;gap:18px;min-height:64px}
+.abtn{font-weight:600;font-size:18px;border-radius:999px;padding:13px 34px;cursor:pointer;border:2px solid var(--accent);transition:left .25s,top .25s}
+#askyes{background:var(--accent);color:#fff;box-shadow:0 6px 16px var(--shadow)}
+#askno{background:transparent;color:var(--ink);border-color:var(--ink)}
+#askno.run{position:fixed;z-index:10}
+.sig{text-align:right;line-height:1.1}
 .overlay{position:fixed;inset:0;background:rgba(25,35,45,.65);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
 .overlay.show{display:flex}
 .card{background:var(--paper);color:var(--ink);max-width:460px;width:100%;max-height:85vh;overflow:auto;border-radius:16px;padding:26px 22px;text-align:left;animation:rise .6s}
@@ -47,7 +55,15 @@ button{font-family:inherit;font-weight:600;border:0;border-radius:999px;cursor:p
 </style>
 </head>
 <body>
-<div id="stage">
+<div class="askc" id="ask">
+  <h1>Hazel, will you be my bridesmaid? ♡</h1>
+  <div class="askd"><i></i><b></b><i></i></div>
+  <div class="askb">
+    <button class="abtn" id="askyes" type="button">Yes</button>
+    <button class="abtn" id="askno" type="button">No</button>
+  </div>
+</div>
+<div id="stage" style="display:none">
   <div class="hint">You’ve got a letter 💌</div>
   <div class="envelope" id="env" role="button" tabindex="0" aria-label="Open the envelope">
     <div class="flap"></div><div class="front"></div><div class="seal">🌸</div>
@@ -75,7 +91,7 @@ button{font-family:inherit;font-weight:600;border:0;border-radius:999px;cursor:p
   <div class="q">Hazel, will you be my bridesmaid? ♡</div>
   <div class="btns">
     <button id="yes">Yes 💖</button>
-    <button id="no">No</button>
+    <button id="no" style="background:var(--accent);color:#fff;border:0;padding:12px 30px;font-size:18px;box-shadow:0 6px 16px var(--shadow)">Yes 💖</button>
   </div>
   <p>Alam ko na, girl! Pero gusto ko pa rin marinig yung YES mo! HAHAHA! 😂</p>
   <p>I love you, and I’m really looking forward to having you beside me on our special day. Thank you for being part of my life, for everything you do, and most especially, for being YOU.</p>
@@ -134,11 +150,7 @@ button{font-family:inherit;font-weight:600;border:0;border-radius:999px;cursor:p
   }
   env.addEventListener('click',openEnv);
   env.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnv();}});
-  var swapped=false;
-  no.addEventListener('click',function(){
-    if(!swapped){swapped=true;no.textContent='Yes 💖';no.style.background='var(--accent)';no.style.color='#fff';no.style.border='0';no.style.padding='12px 30px';no.style.fontSize='18px';no.style.boxShadow='0 6px 16px var(--shadow)';}
-    else{terms.classList.add('show');}
-  });
+  no.addEventListener('click',function(){terms.classList.add('show');});
   yes.addEventListener('click',function(){terms.classList.add('show');});
   document.getElementById('opts').addEventListener('click',function(e){
     var ob=e.target.closest('.opt');if(!ob)return;
@@ -149,6 +161,19 @@ button{font-family:inherit;font-weight:600;border:0;border-radius:999px;cursor:p
     yes.textContent='Yes! ♡';
   });
   document.getElementById('close').addEventListener('click',function(){terms.classList.remove('show');});
+var ask=document.getElementById('ask'),askno=document.getElementById('askno');
+  document.getElementById('askyes').addEventListener('click',function(){ask.style.display='none';stage.style.display='block';});
+  function dodge(e){
+    if(e){e.preventDefault();}
+    var r=askno.getBoundingClientRect(),w=r.width||80,h=r.height||48,m=12;
+    askno.classList.add('run');
+    askno.style.left=(m+Math.random()*(window.innerWidth-w-2*m))+'px';
+    askno.style.top=(m+Math.random()*(window.innerHeight-h-2*m))+'px';
+  }
+  askno.addEventListener('pointerenter',dodge);
+  askno.addEventListener('pointerdown',dodge);
+  askno.addEventListener('touchstart',dodge,{passive:false});
+  askno.addEventListener('click',dodge);
 })();
 </script>
 </body>
